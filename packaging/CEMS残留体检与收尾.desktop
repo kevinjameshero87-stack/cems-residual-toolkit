@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CEMS 残留体检与收尾工具
+Name[zh_CN]=CEMS 残留体检与收尾工具
+Comment=排查北信源 CEMS 客户端卸载后残留并清理失效配置
+Comment[zh_CN]=排查北信源 CEMS 客户端卸载后残留并清理失效配置
+Icon=utilities-terminal
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true
+Exec=/bin/bash -c 'u="$1"; u="${u#file://}"; p="$(printf "%b" "${u//%/\\x}")"; if [ -n "$p" ] && [ -e "$p" ]; then cd "$(dirname -- "$p")" || exit 1; fi; exec /bin/bash ./lib/launcher.sh' _ %k
